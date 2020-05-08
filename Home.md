@@ -210,4 +210,7 @@ ou directement dans un alias à ajouter dans votre .bashrc par exemple
 ```function meteo () { curl -s -H 'Accept-Language: fr' wttr.in/"$1" ; }```
 
 puis jouer 
-```meteo```` ```meteo Grenoble```
+```meteo``` ```meteo Grenoble```
+
+![](https://github.com/thib1984/wiki/blob/master/meteo.png)
+
