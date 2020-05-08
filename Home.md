@@ -8,7 +8,7 @@ Pour ceci il faut passer par
 sudo nano /etc/default/grub
 ```
 
-Voici mes réglages :+1: 
+Voici mes réglages \:
 
 ```bash
 GRUB_DEFAULT=0
