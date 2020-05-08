@@ -1,6 +1,6 @@
 Welcome to the wiki wiki!
 
-# Le grub
+# grub
 
 Le grub est le gestionnaire d'amorcage du système Linux. Il peut être configuré pour une meilleure utilisation.
 Pour ceci il faut passer par 
@@ -52,4 +52,52 @@ sub-border-color="#000000"
 
 slang=fre,fr,eng,en
 alang=eng,en,fre,fr
+```
+
+# terminator
+
+Pour les amoureux de la ligne de commande, terminator est un must-have. Il permet notamment de diviser sa fenetre et basculer entre plusieurs terminaux avec les commande ctrl+shift+o (pour diviser horizontalement), ctrl+shift+e (pour diviser verticalement), ctrl+shift+n (pour 'avancer' d'un terminal), ctrl+shift+9 (pour 'reculer' d'un terminal),  ctrl+shift+x (pour maximiser/minimiser un terminal),  ctrl+shift+w (pour fermer un terminal).
+Ensuite un petit tour dans la configuration, permet d'ajuster les réglages. Ils sont accesibles depuis l'ihm mais on peut également y accéder via le ficher 
+
+```
+sudo nano ~/.config/terminator/config
+```
+
+```
+[global_config]
+  handle_size = 0
+  inactive_color_offset = 0.5
+  suppress_multiple_term_dialog = True
+  tab_position = bottom
+  window_state = maximise
+[keybindings]
+  full_screen = <Ctrl><Shift>F11
+[layouts]
+  [[default]]
+    [[[child1]]]
+      parent = window0
+      type = Terminal
+    [[[window0]]]
+      parent = ""
+      type = Window
+[plugins]
+[profiles]
+  [[default]]
+    background_darkness = 0.8
+    background_type = transparent
+    cursor_color = "#aaaaaa"
+    icon_bell = False
+    scrollback_lines = 2000
+    scrollbar_position = hidden
+    show_titlebar = False
+  [[black]]
+    cursor_color = "#aaaaaa"
+    show_titlebar = False
+  [[white]]
+    background_color = "#ffffff"
+    cursor_color = "#aaaaaa"
+    foreground_color = "#000000"
+    scrollback_lines = 2000
+    scrollbar_position = hidden
+    show_titlebar = False
 ```
