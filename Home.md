@@ -26,3 +26,30 @@ Après toute modif,
 ```bash
 update-grub
 ```
+
+Pour plus de détails, https://doc.ubuntu-fr.org/tutoriel/grub2_parametrage_manuel
+
+# mpv
+
+mpv est un logiciel de lecture video puissant, épuré et hautement configurable.
+
+```bash
+sudo apt install mpv
+```
+
+Vous pouvez apporter quelques configurations dans le fichier /etc/mpv/mpv.conf
+
+
+```
+#reglage pour carte intel
+hwdec=vaapi
+save-position-on-quit
+
+sub-font="Ubuntu Mono Regular"
+sub-font-size=36
+sub-color="#FFD700"
+sub-border-color="#000000"
+
+slang=fre,fr,eng,en
+alang=eng,en,fre,fr
+```
