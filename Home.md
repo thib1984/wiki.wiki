@@ -103,3 +103,5 @@ sudo nano ~/.config/terminator/config
 ```
 
 # conky
+
+![](https://github.com/thib1984/wiki/blob/master/conky.png)
