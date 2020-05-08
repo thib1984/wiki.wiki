@@ -199,3 +199,15 @@ $color ${exec docker ps --format "table {{.ID}}\t{{.Names}}\t{{.Status}}"}
 # todo
 
 # meteo
+
+Pouvoir afficher la meteo directement dans le terminal, ce n'est pas le rêve de tous? Ah bon?
+
+```curl -s -H 'Accept-Language: fr' wttr.in/```
+```curl -s -H 'Accept-Language: fr' wttr.in/Nantes```
+
+ou directement dans un alias à ajouter dans votre .bashrc par exemple
+
+```function meteo () { curl -s -H 'Accept-Language: fr' wttr.in/"$1" ; }```
+
+puis jouer 
+```meteo```` ```meteo Grenoble```
