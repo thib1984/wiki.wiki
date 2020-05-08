@@ -57,6 +57,10 @@ alang=eng,en,fre,fr
 # terminator
 
 Pour les amoureux de la ligne de commande, terminator est un must-have. Il permet notamment de diviser sa fenetre et basculer entre plusieurs terminaux avec les commande ctrl+shift+o (pour diviser horizontalement), ctrl+shift+e (pour diviser verticalement), ctrl+shift+n (pour 'avancer' d'un terminal), ctrl+shift+9 (pour 'reculer' d'un terminal),  ctrl+shift+x (pour maximiser/minimiser un terminal),  ctrl+shift+w (pour fermer un terminal).
+
+![](https://github.com/thib1984/wiki/blob/master/terminator.png)
+
+
 Ensuite un petit tour dans la configuration, permet d'ajuster les réglages. Ils sont accesibles depuis l'ihm mais on peut également y accéder via le ficher 
 
 ```
