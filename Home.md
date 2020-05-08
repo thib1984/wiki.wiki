@@ -108,4 +108,87 @@ sudo nano ~/.config/terminator/config
 
 # conky
 
+Conky, installable à partir de ```sudo apt install conky``` nous permet d'afficher sur le bureau un certain nombre d'informations directement sur le bureau. Comme d'habitude c'est hautement configurable.
+
+Voici mon fichier ~/.conkyrc
+
+```
+conky.config = {
+	update_interval = 1,
+	cpu_avg_samples = 2,
+	net_avg_samples = 2,
+	out_to_console = false,
+	override_utf8_locale = true,
+	double_buffer = true,
+	no_buffers = false,
+	text_buffer_size = 32768,
+	imlib_cache_size = 0,
+	own_window = true,
+	own_window_type = 'desktop',
+	own_window_argb_visual = true,
+	own_window_argb_value = 50,
+	own_window_hints = 'undecorated,below,sticky,skip_taskbar,skip_pager',
+	border_inner_margin = 5,
+	border_outer_margin = 0,
+	xinerama_head = 0,
+	alignment = 'bottom_right',
+	gap_x = 15,
+	gap_y = 33,
+	draw_shades = false,
+	draw_outline = false,
+	draw_borders = false,
+	draw_graph_borders = false,
+	use_xft = true,
+	font = 'Ubuntu Mono:size=12',
+	xftalpha = 0.8,
+	uppercase = false,
+	default_color = 'white',
+	own_window_colour = '#000000',
+	minimum_width = 700, minimum_height = 1030,
+	alignment = 'top_right',
+};
+
+conky.text = [[
+$color ${exec lsb_release -ds} - $sysname - $kernel - $machine - $nodename
+${color #55aaff}Uptime:$color $uptime ${color lightgrey}${color #55aaff} Load:$color $loadavg${color lightgrey} ${color #55aaff}Temp:$color $color ${hwmon 1 temp 1} C°
+${color grey}/ $color${fs_used /}/${fs_size /} $alignc  ${fs_bar 6 /}
+${if_existing  /data/share/downloads/youtube}${color grey}nas $color${fs_used /data/share/downloads}/${fs_size  /data/share/downloads} $alignc   ${fs_bar 6  /data/share/downloads} $endif
+${if_existing  /data/share/backup/BackupUbuntu}${color grey}nas_usb1 $color${fs_used /data/share/backup}/${fs_size  /data/share/backup} $alignc   ${fs_bar 6  /data/share/backup} $endif
+${if_existing  /data/share/dd/FilmsHD}${color grey}nas_usb2 $color${fs_used /data/share/dd}/${fs_size  /data/share/dd} $alignc   ${fs_bar 6  /data/share/dd} $endif
+${hr 2 }
+${color #55aaff}CPU: $color${freq_g} GHz $alignc ${cpu cpu}% ${cpubar cpu}
+${cpugraph 25,700 000000 ffffff}
+${hr 2 }
+${color #55aaff}MEM: $color $mem / $memmax  $alignc  $memperc% $membar
+${memgraph 25,700 000000 ffffff}
+${hr 2 }
+${color #55aaff}SWAP: $color $swap / $swapmax $alignc  $swapperc% $swapbar
+${hr 2 }
+$processes processes
+NAME             		${alignr} PID   CPU  MEM
+${top name 1} $alignr ${top pid 1} ${top cpu 1} ${top mem 1}
+${top name 2} $alignr ${top pid 2} ${top cpu 2} ${top mem 2}
+${top name 3} $alignr ${top pid 3} ${top cpu 3} ${top mem 3}
+
+${top_mem name 1} $alignr ${top_mem pid 1} ${top_mem cpu 1} ${top_mem mem 1}
+${top_mem name 2} $alignr ${top_mem pid 2} ${top_mem cpu 2} ${top_mem mem 2}
+${top_mem name 3} $alignr ${top_mem pid 3} ${top_mem cpu 3} ${top_mem mem 3}
+${hr 2 }
+ip int. wifi :  ${addr wlp0s20f3} ${alignr} ip ext. : ${exec curl -m 1 -s www.icanhazip.com}
+ip int. eth :  ${addr enp0s31f6}
+Down wifi: $color${downspeed wlp0s20f3}/s Total wifi: ${totaldown wlp0s20f3} ${alignr}Up wifi: ${upspeed wlp0s20f3}/s Total wifi: ${totalup wlp0s20f3}
+${downspeedgraph wlp0s20f3 25,240 000000 ffffff} ${alignr}${upspeedgraph wlp0s20f3 25,240 000000 ffffff}$color
+Down eth: $color${downspeed enp0s31f6}/s Total eth: ${totaldown enp0s31f6} ${alignr}Up eth: ${upspeed enp0s31f6}/s Total eth: ${totalup enp0s31f6}
+${downspeedgraph enp0s31f6 25,240 000000 ffffff} ${alignr}${upspeedgraph enp0s31f6 25,240 000000 ffffff}$color
+$color ${hr 2 }
+$color${execi 30 tail -n5 /var/log/syslog | fold -w90}
+#${color}${execi 30 tail -n12 /var/log/dpkg.log | fold -w150}
+#${color}BOOT - FAIL
+#${color1}${execi 30 cat /var/log/boot.log | grep fail }
+$color ${hr 2 }
+$color ${exec docker ps --format "table {{.ID}}\t{{.Names}}\t{{.Status}}"}
+
+]];
+```
+
 ![](https://github.com/thib1984/wiki/blob/master/conky.png)
