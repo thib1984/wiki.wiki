@@ -196,6 +196,15 @@ $color ${exec docker ps --format "table {{.ID}}\t{{.Names}}\t{{.Status}}"}
 
 # tvsearch
 
+Il est possible de consulter son programme tv directement depuis son terminal, via un alias. Il suffit d'installer le package libxml2-utils en pré-requis \:
+
+function tvsearch () {  curl -s https://webnext.fr/templates/webnext_exclusive/views/includes/epg_cache/programme-tv-rss_$(date +"%d-%m-%Y").xml | sed "s/\!\[CDATA\[/\!\[CDATA\[NEW_LINE/g" | xmllint --xpath '//title/text()' - | sed "s/\!\[CDATA\[NEW_LINE/\n/g" | sed "s/]]><//g"| awk -F "|" '{ print $2 "- " $1 "-" $3}' | sed 'y/áàâäçéèêëîïìôöóùúüñÂÀÄÇÉÈÊËÎÏÔÖÙÜÑ/aaaaceeeeiiiooouuunAAACEEEEIIOOUUN/'| tr '[:upper:]' '[:lower:]' |  sort | grep -i "$1" | more ;  }
+
+![](https://github.com/thib1984/wiki/blob/master/tvsearch_01.png)
+![](https://github.com/thib1984/wiki/blob/master/tvsearch_02.png)
+![](https://github.com/thib1984/wiki/blob/master/tvsearch_03.png)
+![](https://github.com/thib1984/wiki/blob/master/tvsearch_04.png)
+
 # todo
 
 # meteo
