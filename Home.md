@@ -101,3 +101,5 @@ sudo nano ~/.config/terminator/config
     scrollbar_position = hidden
     show_titlebar = False
 ```
+
+# conky
