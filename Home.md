@@ -192,3 +192,10 @@ $color ${exec docker ps --format "table {{.ID}}\t{{.Names}}\t{{.Status}}"}
 ```
 
 ![](https://github.com/thib1984/wiki/blob/master/conky.png)
+
+
+# tvsearch
+
+# todo
+
+# meteo
