@@ -1,4 +1,3 @@
-Welcome to the wiki wiki!
 
 # grub
 
@@ -207,9 +206,11 @@ function tvsearch () {  curl -s https://webnext.fr/templates/webnext_exclusive/v
 
 # todo
 
+:construction_worker:
+
 # meteo
 
-Pouvoir afficher la meteo directement dans le terminal, ce n'est pas le rêve de tous? Ah bon?
+Pouvoir afficher la meteo directement dans le terminal, ce n'est pas le rêve de tous? Ah bon? En tout cas, c'est un peu le mien. Bref c'est accessible par la commande suivante
 
 ```curl -s -H 'Accept-Language: fr' wttr.in/```
 ```curl -s -H 'Accept-Language: fr' wttr.in/Nantes```
@@ -223,3 +224,30 @@ puis jouer
 
 ![](https://github.com/thib1984/wiki/blob/master/meteo.png)
 
+# extensions gnome
+
+:construction_worker:
+
+# extensions firefox
+
+:construction_worker:
+
+# admin_all
+
+:construction_worker:
+
+# gnome legacy 
+
+:construction_worker:
+
+# zsh
+
+:construction_worker:
+
+# multisystem
+
+:construction_worker:
+
+# clonezilla
+
+:construction_worker:
