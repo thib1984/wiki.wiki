@@ -251,3 +251,7 @@ puis jouer
 # clonezilla
 
 :construction_worker:
+
+# chercher une application
+
+:construction_worker:
