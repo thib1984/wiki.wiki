@@ -1,13 +1,13 @@
 
 # grub
 
-Le grub est le gestionnaire d'amorcage du système Linux. Il peut être configuré pour une meilleure utilisation.
-Pour ceci il faut passer par 
+Le grub est le gestionnaire d'amorcage du système Linux. Il peut être configuré pour une meilleure optimisation vis à vis de votre utilisation.
+Pour ceci il faut passer par l'édition d'un fichier
 ```bash
 sudo nano /etc/default/grub
 ```
 
-Voici mes réglages \:
+Voici mes réglages :
 
 ```bash
 GRUB_DEFAULT=0
@@ -17,20 +17,20 @@ GRUB_DISTRIBUTOR=`lsb_release -i -s 2> /dev/null || echo Debian`
 GRUB_CMDLINE_LINUX_DEFAULT="systemd.legacy_systemd_cgroup_controller=1"
 GRUB_CMDLINE_LINUX=""
 ```
-Les trois premières lignes permmettent d'avoir un grub qui s'affiche quelques seconde (2) et pour lequel on peut stopper le boot au besoin pour choisir un nouveau mode de lancement.
-J'ai également retiré "quiet splash", sans lequel j'ai accès à la log de boot plutôt qu'un splash screen peu verbeux. 
+- Les trois premières lignes permettent d'avoir un grub qui s'affiche quelques seconde (en l'occurence 2) et pour lequel on peut stopper le boot au besoin pour choisir un nouveau mode de lancement.
+- J'ai également retiré l'option "quiet splash", retrai grâce auquel j'ai accès à la log de boot plutôt qu'un splash screen peu verbeux.
 
-Après toute modif, 
+Après toute modification du fichier de configuration, il faut reconstruire l'amorceur de démarrage.
 
 ```bash
-update-grub
+sudo update-grub
 ```
 
 Pour plus de détails, https://doc.ubuntu-fr.org/tutoriel/grub2_parametrage_manuel
 
 # mpv
 
-mpv est un logiciel de lecture video puissant, épuré et hautement configurable.
+mpv est un logiciel de lecture vidéo puissant, épuré et hautement configurable. Sous ubuntu, il s'installe via une simple ligne de commande.
 
 ```bash
 sudo apt install mpv
@@ -38,33 +38,39 @@ sudo apt install mpv
 
 Vous pouvez apporter quelques configurations dans le fichier /etc/mpv/mpv.conf
 
-
 ```
 #reglage pour carte intel
 hwdec=vaapi
 save-position-on-quit
 
+#reglage des sous titres jaune avec police ubuntu
 sub-font="Ubuntu Mono Regular"
 sub-font-size=36
 sub-color="#FFD700"
 sub-border-color="#000000"
 
+#sous titre et audio par defaut
 slang=fre,fr,eng,en
 alang=eng,en,fre,fr
+
+#dossier des captures
+screenshot-directory=/home/itga9510/Images
 ```
 
 # terminator
 
-Pour les amoureux de la ligne de commande, terminator est un must-have. Il permet notamment de diviser sa fenetre et basculer entre plusieurs terminaux avec les commande ctrl+shift+o (pour diviser horizontalement), ctrl+shift+e (pour diviser verticalement), ctrl+shift+n (pour 'avancer' d'un terminal), ctrl+shift+9 (pour 'reculer' d'un terminal),  ctrl+shift+x (pour maximiser/minimiser un terminal),  ctrl+shift+w (pour fermer un terminal).
+Pour les amoureux de la ligne de commande, terminator est un must-have. Il permet notamment de diviser sa fenêtre et basculer entre plusieurs terminaux avec les commande ctrl+shift+o (pour diviser horizontalement), ctrl+shift+e (pour diviser verticalement), ctrl+shift+n (pour 'avancer' d'un terminal), ctrl+shift+p (pour 'reculer' d'un terminal),  ctrl+shift+x (pour maximiser/minimiser un terminal),  ctrl+shift+w (pour fermer un terminal).
 
 ![](https://github.com/thib1984/wiki/blob/master/terminator.png)
 
 
-Ensuite un petit tour dans la configuration, permet d'ajuster les réglages. Ils sont accesibles depuis l'ihm mais on peut également y accéder via le ficher 
+Ensuite un petit tour dans la configuration, permet d'ajuster les réglages. Ils sont accesibles depuis l'ihm mais on peut également y accéder via le ficher
 
 ```
 sudo nano ~/.config/terminator/config
 ```
+
+Une fois n'est pas coutume, voici ma configuration, pour obtenir un terminal épuré, avec effet de transparence.
 
 ```
 [global_config]
@@ -107,7 +113,7 @@ sudo nano ~/.config/terminator/config
 
 # conky
 
-Conky, installable à partir de ```sudo apt install conky``` nous permet d'afficher sur le bureau un certain nombre d'informations directement sur le bureau. Comme d'habitude c'est hautement configurable.
+Conky, installable à partir de ```sudo apt install conky``` nous permet d'afficher sur le bureau un certain nombre d'informations directement sur le bureau. Comme d'habitude c'est hautement configurable. On peut afficher les processus en cours, l'utilisation de l'espace disque et beaucoup d'autres choses
 
 Voici mon fichier ~/.conkyrc
 
@@ -199,6 +205,8 @@ Il est possible de consulter son programme tv directement depuis son terminal, v
 
 function tvsearch () {  curl -s https://webnext.fr/templates/webnext_exclusive/views/includes/epg_cache/programme-tv-rss_$(date +"%d-%m-%Y").xml | sed "s/\!\[CDATA\[/\!\[CDATA\[NEW_LINE/g" | xmllint --xpath '//title/text()' - | sed "s/\!\[CDATA\[NEW_LINE/\n/g" | sed "s/]]><//g"| awk -F "|" '{ print $2 "- " $1 "-" $3}' | sed 'y/áàâäçéèêëîïìôöóùúüñÂÀÄÇÉÈÊËÎÏÔÖÙÜÑ/aaaaceeeeiiiooouuunAAACEEEEIIOOUUN/'| tr '[:upper:]' '[:lower:]' |  sort | grep -i "$1" | more ;  }
 
+Quelques captures d'écran, des différentes utilisations possibles?
+
 ![](https://github.com/thib1984/wiki/blob/master/tvsearch_01.png)
 ![](https://github.com/thib1984/wiki/blob/master/tvsearch_02.png)
 ![](https://github.com/thib1984/wiki/blob/master/tvsearch_03.png)
@@ -206,11 +214,37 @@ function tvsearch () {  curl -s https://webnext.fr/templates/webnext_exclusive/v
 
 # todo
 
-:construction_worker:
+https://github.com/thib1984/todo
+
+Avec ces scripts et les alias suivants :
+
+```bash
+#todo
+#exemples d alias a adapter et ajouter dans votre bashrc
+alias todolist='~/Scripts/todo/todolist.sh'
+alias todolistnotag='todolist | grep -v "#"'
+alias todoadd='~/Scripts/todo/todoadd.sh'
+alias tododel='~/Scripts/todo/tododel.sh'
+alias todotag='~/Scripts/todo/todotag.sh'
+alias todountag='~/Scripts/todo/todountag.sh'
+alias todolisttag='sed "s/ /\n/g" ~/.todo | grep "#" | sort | uniq'
+alias todoclear='~/Scripts/todo/todoclear.sh'
+alias tl='~/Scripts/todo/todolist.sh'
+alias tln='todolist | grep -v "#"'
+alias ta='~/Scripts/todo/todoadd.sh'
+alias td='~/Scripts/todo/tododel.sh'
+alias tt='~/Scripts/todo/todotag.sh'
+alias tu='~/Scripts/todo/todountag.sh'
+alias tlt='sed "s/ /\n/g" ~/.todo | grep "#" | sort | uniq'
+alias tc='~/Scripts/todo/todoclear.sh'```
+
+Voici une capture d'écran de quelques utilisations des scripts :
+
+![](https://github.com/thib1984/wiki/blob/master/todo.png)
 
 # meteo
 
-Pouvoir afficher la meteo directement dans le terminal, ce n'est pas le rêve de tous? Ah bon? En tout cas, c'est un peu le mien. Bref c'est accessible par la commande suivante
+Pouvoir afficher la meteo directement dans le terminal, ce n'est pas le rêve de tous? Ah bon? En tout cas, c'était un peu le mien. Bref c'est accessible par la commande suivante
 
 ```curl -s -H 'Accept-Language: fr' wttr.in/```
 ```curl -s -H 'Accept-Language: fr' wttr.in/Nantes```
@@ -219,8 +253,10 @@ ou directement dans un alias à ajouter dans votre .bashrc par exemple
 
 ```function meteo () { curl -s -H 'Accept-Language: fr' wttr.in/"$1" ; }```
 
-puis jouer 
+puis jouer
 ```meteo``` ```meteo Grenoble```
+
+Vous obtiendrez quelque chose comme ceci.
 
 ![](https://github.com/thib1984/wiki/blob/master/meteo.png)
 
@@ -236,7 +272,7 @@ puis jouer
 
 :construction_worker:
 
-# gnome legacy 
+# gnome legacy
 
 :construction_worker:
 
