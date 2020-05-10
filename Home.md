@@ -237,6 +237,7 @@ alias tt='~/Scripts/todo/todotag.sh'
 alias tu='~/Scripts/todo/todountag.sh'
 alias tlt='sed "s/ /\n/g" ~/.todo | grep "#" | sort | uniq'
 alias tc='~/Scripts/todo/todoclear.sh'```
+```
 
 Voici une capture d'écran de quelques utilisations des scripts :
 
