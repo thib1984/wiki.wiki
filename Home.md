@@ -354,6 +354,8 @@ J'apprécie ubuntu pour son côté communautaire et user-friendly, mais j'appré
 
 Si vous avez une clé usb d'assez grande capacité sous la main, vous allez pouvoir utiliser multisystem pour installer plusieurs isos sur une seule et même clé USB. Au démarrage vous pourrez sélectionner un des isos puis utiliser ce dernier de manière classique. Cela permet d'avoir une petit trousse à outil sous la main.
 
+![](https://github.com/thib1984/wiki/blob/master/multisystem.png)
+
 # clonezilla
 
 :construction_worker:
