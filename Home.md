@@ -281,16 +281,15 @@ Voici les extensions actuellement installées sur mon poste :
 
 Comme pour gnome, les extensions des navigateurs internet optimisement l'expérience utilisateur :
 
-MyJDownloader Browser Extension : permet d'envoyer direcement les liens de téléchargement vers une instance jdownloader.
-Torrent Clipper : idem pour un gestionnaire de torrent
-Tampermonkey : permet l'utilisation de scripts
-uBlock Origin : bloqueur de publicité
+- MyJDownloader Browser Extension : permet d'envoyer direcement les liens de téléchargement vers une instance jdownloader.
+- Torrent Clipper : idem pour un gestionnaire de torrent
+- Tampermonkey : permet l'utilisation de scripts
+- uBlock Origin : bloqueur de publicité
+- RaindropIO : gestionnaire de marque-pages in the cloud
 
 # admin_all
 
 Linux permet d'avoir la main sur l'administration de son poste. Personnellement, j'aime mettre à jour les différents composants de manière globale à la demande. Pour cela j'ai mis en place le script suivant :
-
-
 
 ```
 #!/bin/bash
@@ -331,7 +330,21 @@ echo "fin du script"
 
 # gnome legacy
 
-:construction_worker:
+J'apprécie ubuntu pour son côté communautaire et user-friendly, mais j'apprécie moins son visuel. Avec les commandes suivantes il est possible de retrouver un gnome legacy.
+
+``` bash
+ sudo apt install gnome-session gdm3
+ #pour ubuntu 18.04
+ sudo update-alternatives --config gdm3.css
+ #pour la 20.04
+ sudo update-alternatives --config gdm3-theme.gresource
+ #choisir le css legacy - par exemple  /usr/share/gnome-shell/theme/gnome-shell.css
+ sudo apt autoremove ubuntu-{session,settings}
+ sudo apt install gnome-tweaks
+ ```
+
+ après reboot vous vous trouverez face à un gnome épuré des surcouches ubuntu
+
 
 # zsh
 
