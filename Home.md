@@ -262,15 +262,71 @@ Vous obtiendrez quelque chose comme ceci.
 
 # extensions gnome
 
-:construction_worker:
+Les extensions gnome permettent d'améliore l'expérience utilisateur de la distribution. Pour en ajouter/retirer/configurer, rendez-vous sur https://extensions.gnome.org/
 
-# extensions firefox
+Profitons-en pour installer ```sudo apt install gnome-tweaks```
 
-:construction_worker:
+Voici les extensions actuellement installées sur mon poste :
+
+- https://extensions.gnome.org/extension/307/dash-to-dock/ : permet d'obtenir un dock à la mac pour la lancement des applications.
+- https://extensions.gnome.org/extension/779/clipboard-indicator/ : gestionnaire de presse-papier
+- https://extensions.gnome.org/extension/1417/hide-night-light-icon/ + https://extensions.gnome.org/extension/1276/night-light-slider/ : permet d'ajuster le mode nuit en cours de journée pour obtenir une meilleur luminosité
+- https://extensions.gnome.org/extension/15/alternatetab/ : permet d'obtenir une previsualisation sur le alt-tab
+
+
+
+
+# extensions chrome ou firefox
+
+Comme pour gnome, les extensions des navigateurs internet optimisement l'expérience utilisateur :
+
+MyJDownloader Browser Extension : permet d'envoyer direcement les liens de téléchargement vers une instance jdownloader.
+Torrent Clipper : idem pour un gestionnaire de torrent
+Tampermonkey : permet l'utilisation de scripts
+uBlock Origin : bloqueur de publicité
 
 # admin_all
 
-:construction_worker:
+Linux permet d'avoir la main sur l'administration de son poste. Personnellement, j'aime mettre à jour les différents composants de manière globale à la demande. Pour cela j'ai mis en place le script suivant :
+
+
+
+```
+#!/bin/bash
+function mystep ()
+{
+  echo "$1"
+  while true; do
+      read -r -p "Do you wish to execute this step (y/n) " yn
+      case $yn in
+          [Yy]* ) eval "$1";break;;
+          [Nn]* ) break;;
+          * ) echo "Please answer yes or no.";;
+      esac
+  done;
+}
+echo "debut du script"
+shopt -s expand_aliases
+source ~/.aliashrc
+# contenu du fichier .aliashrc
+# alias dockerstop='docker stop $(docker ps -q)'
+# alias dockerupdate='docker images | grep -v REPOSITORY | awk '\''{print $1":"$2}'\'' | xargs -L1 docker pull'
+# alias dockerclear='docker system prune --volumes -f'
+# alias ram_clear='sudo sysctl vm.drop_caches=3
+mystep "sudo apt update"
+mystep "sudo apt list --upgradable"
+mystep "sudo apt upgrade"
+mystep "sudo apt full-upgrade"
+mystep "sudo apt autoremove"
+mystep "sudo apt autoclean"
+mystep "sudo snap refresh"
+mystep "flatpak update"
+mystep "dockerstop"
+mystep "dockerupdate"
+mystep "dockerclear"
+mystep "ram_clear"
+echo "fin du script"
+```
 
 # gnome legacy
 
